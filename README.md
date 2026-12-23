@@ -504,6 +504,10 @@ command (commit / push / merge / rebase / pull / `gh pr …`) it does
 not wait on its own pid being in-flight. Subagents spawned by the
 main session do **not** inherit this and still honor the guard.
 
+The child's env also carries `CLAUDE_HOOK_SENTINEL_SESSION`. When it is
+set, docs-review and adr-review stay silent, so an agent that finishes
+does not dispatch the next one.
+
 #### Per-spawn tool allowlists
 
 In each check, an array constant declares the tools the skill needs:

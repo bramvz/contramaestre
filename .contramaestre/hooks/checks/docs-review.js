@@ -67,6 +67,9 @@ const RECONCILE_DOCS_TOOLS = [
 ];
 
 module.exports = function docsReview(payload, ctx) {
+  // A background agent's own Stop hook must not dispatch the next background agent.
+  if (process.env.CLAUDE_HOOK_SENTINEL_SESSION) return null;
+
   const projectDir = ctx.projectDir || (payload && payload.cwd) || process.cwd();
 
   if (!isInsideGitRepo(projectDir)) return null;
